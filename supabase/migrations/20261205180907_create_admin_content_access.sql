@@ -47,6 +47,10 @@ CREATE TABLE IF NOT EXISTS public.site_content (
   CONSTRAINT site_content_singleton CHECK (id = 'default')
 );
 
+INSERT INTO public.site_content (id, payload)
+VALUES ('default', '{}'::jsonb)
+ON CONFLICT (id) DO NOTHING;
+
 ALTER TABLE public.site_content ENABLE ROW LEVEL SECURITY;
 GRANT SELECT ON public.site_content TO anon, authenticated;
 GRANT INSERT, UPDATE ON public.site_content TO authenticated;

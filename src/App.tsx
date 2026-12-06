@@ -63,14 +63,22 @@ export default function App() {
               </a>
             ))}
           </nav>
-          <a
-            href={whatsappUrl(settings.messages.whatsappDefault, settings.links.whatsappNumber)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-majorelle-500 px-4 py-2 text-[11px] uppercase tracking-widest2 text-ivory-50 transition-colors hover:bg-majorelle-600 sm:text-xs"
-          >
-            WhatsApp
-          </a>
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href="/admin"
+              className="whitespace-nowrap rounded-full border border-burgundy-500 px-3 py-2 text-[10px] uppercase tracking-widest text-burgundy-500 transition-colors hover:bg-burgundy-500 hover:text-ivory-50 sm:px-4 sm:text-xs"
+            >
+              Espace administrateur
+            </a>
+            <a
+              href={whatsappUrl(settings.messages.whatsappDefault, settings.links.whatsappNumber)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap rounded-full bg-majorelle-500 px-3 py-2 text-[10px] uppercase tracking-widest2 text-ivory-50 transition-colors hover:bg-majorelle-600 sm:px-4 sm:text-xs"
+            >
+              WhatsApp
+            </a>
+          </div>
         </div>
       </header>
 
@@ -137,6 +145,12 @@ export default function App() {
         <p className="mt-6 text-[11px] text-ivory-200/50">
           © {new Date().getFullYear()} SYKA Jewelry — sykajewelry.com
         </p>
+        <a
+          href="/admin"
+          className="mt-4 inline-block text-[11px] text-ivory-200/50 underline-offset-4 transition-colors hover:text-ivory-50 hover:underline"
+        >
+          Espace administrateur
+        </a>
       </footer>
 
       <nav

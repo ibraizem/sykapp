@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   CARE_SECTIONS,
   COLLECTIONS,
@@ -15,7 +15,9 @@ import { supabase } from '@/lib/supabase';
 interface SiteSettingsContextValue {
   settings: SiteSettings;
   loading: boolean;
-  replaceSettings: (settings: SiteSettings) => void;
+  error: string | null;
+  saveSettings: (settings: SiteSettings) => Promise<void>;
+  reload: () => Promise<void>;
 }
 
 const SiteSettingsContext = createContext<SiteSettingsContextValue | null>(null);
@@ -114,26 +116,54 @@ function mergeSiteSettings(payload: unknown): SiteSettings {
 export function SiteSettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(DEFAULT_SITE_SETTINGS);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let active = true;
-    supabase
-      .from('site_content')
-      .select('payload')
-      .eq('id', 'default')
-      .maybeSingle()
-      .then(({ data }) => {
-        if (active && data?.payload) setSettings(mergeSiteSettings(data.payload));
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
+  const reload = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const { data, error: queryError } = await supabase
+        .from('site_content')
+        .select('payload')
+        .eq('id', 'default')
+        .maybeSingle();
+      if (queryError) throw queryError;
+      if (data?.payload) setSettings(mergeSiteSettings(data.payload));
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : 'Impossible de charger le contenu du site.');
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const value = useMemo(() => ({ settings, loading, replaceSettings: setSettings }), [settings, loading]);
+  useEffect(() => {
+    void reload();
+  }, [reload]);
+
+  const saveSettings = useCallback(async (nextSettings: SiteSettings) => {
+    const { data, error: saveError } = await supabase
+      .from('site_content')
+      .update({ payload: nextSettings })
+      .eq('id', 'default')
+      .select('id')
+      .maybeSingle();
+    if (saveError) {
+      setError(saveError.message);
+      throw new Error(saveError.message);
+    }
+    if (!data) {
+      const message = 'Le contenu initial du site est absent. Vérifiez que les migrations Supabase ont bien été appliquées.';
+      setError(message);
+      throw new Error(message);
+    }
+    setSettings(mergeSiteSettings(nextSettings));
+    setError(null);
+  }, []);
+
+  const value = useMemo(
+    () => ({ settings, loading, error, saveSettings, reload }),
+    [settings, loading, error, saveSettings, reload],
+  );
   return <SiteSettingsContext.Provider value={value}>{children}</SiteSettingsContext.Provider>;
 }
 
