@@ -63,7 +63,7 @@ export default function AdminLogin({ recoveryMode, onPasswordUpdated }: AdminLog
         <div aria-hidden className="pointer-events-none absolute -right-16 -top-12 h-[20rem] w-[20rem] rounded-full border border-ivory-50/10" />
         <div aria-hidden className="pointer-events-none absolute -bottom-48 -left-32 h-[30rem] w-[30rem] rounded-full border border-camel-400/20" />
         <a href="/" aria-label="SYKA — retour au site" className="relative w-fit">
-          <SykaLogo className="h-8" />
+          <SykaLogo className="h-10" variant="light" />
         </a>
         <div className="relative max-w-xl">
           <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-camel-400">
@@ -90,7 +90,7 @@ export default function AdminLogin({ recoveryMode, onPasswordUpdated }: AdminLog
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center justify-between lg:hidden">
             <a href="/" aria-label="SYKA — retour au site">
-              <SykaLogo className="h-7 text-burgundy-500" />
+              <SykaLogo className="h-9" />
             </a>
             <a href="/" className="flex items-center gap-1 text-xs text-softBlack-400 hover:text-burgundy-500">
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden />

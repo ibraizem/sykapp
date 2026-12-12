@@ -27,3 +27,10 @@ export async function saveContact(payload: ContactPayload): Promise<void> {
     throw new Error(error.message);
   }
 }
+
+export async function recordQrScan(): Promise<void> {
+  const { error } = await supabase
+    .from('qr_scan_events')
+    .insert({ campaign: 'qr_thankyou_card' });
+  if (error) throw new Error(error.message);
+}

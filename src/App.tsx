@@ -8,6 +8,9 @@ import ExploreSection from '@/components/ExploreSection';
 import ContactSection from '@/components/ContactSection';
 import { whatsappUrl } from '@/content/site';
 import { useSiteSettings } from '@/content/SiteSettingsContext';
+import { recordQrScan } from '@/lib/supabase';
+
+let qrVisitRequest: Promise<void> | null = null;
 
 const NAV_ITEMS = [
   { href: '#histoire', label: 'Votre bijou' },
@@ -25,6 +28,13 @@ export default function App() {
   const [showPopup, setShowPopup] = useState(false);
   const [visitor, setVisitor] = useState<VisitorInfo>(null);
   const [selectedCollection, setSelectedCollection] = useState<string | null>(null);
+
+  useEffect(() => {
+    qrVisitRequest ??= recordQrScan().catch((error: unknown) => {
+      console.error('Unable to record QR campaign visit.', error);
+    });
+    void qrVisitRequest;
+  }, []);
 
   useEffect(() => {
     if (window.localStorage.getItem(POPUP_SEEN_KEY) === '1') return;
@@ -51,7 +61,7 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b border-stone-400/70 bg-ivory-100/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
           <a href="#top" aria-label="SYKA — retour en haut" className="text-burgundy-500">
-            <SykaLogo className="h-7" />
+            <SykaLogo className="h-10" />
           </a>
           <nav aria-label="Navigation principale" className="hidden gap-6 sm:flex">
             {NAV_ITEMS.map((item) => (
@@ -135,7 +145,7 @@ export default function App() {
 
       <footer className="border-t border-wine-700 bg-burgundy-500 px-5 py-10 text-center">
         <p className="text-ivory-200">
-          <SykaLogo className="mx-auto h-6 text-ivory-100" />
+          <SykaLogo className="mx-auto h-8" variant="light" />
         </p>
         <nav aria-label="Liens de bas de page" className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
           {NAV_ITEMS.map((item) => (
