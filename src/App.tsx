@@ -59,22 +59,22 @@ export default function App() {
       {showPopup && <WelcomePopup onComplete={handlePopupComplete} />}
 
       <header className="sticky top-0 z-40 border-b border-stone-400/70 bg-ivory-100/90 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
-          <a href="#top" aria-label="SYKA — retour en haut" className="text-burgundy-500">
+        <div className="flex w-full items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+          <a href="#top" aria-label="SYKA — retour en haut" className="shrink-0 text-burgundy-500">
             <SykaLogo className="h-10" />
           </a>
-          <nav aria-label="Navigation principale" className="hidden gap-6 sm:flex">
+          <nav aria-label="Navigation principale" className="hidden shrink-0 gap-8 sm:flex xl:gap-10">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-xs uppercase tracking-widest2 text-softBlack-500 transition-colors hover:text-majorelle-600"
+                className="whitespace-nowrap text-xs uppercase tracking-widest2 text-softBlack-500 transition-colors hover:text-majorelle-600"
               >
                 {item.label}
               </a>
             ))}
           </nav>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2 xl:gap-3">
             <a
               href="/compte"
               aria-label="Mon compte client"
