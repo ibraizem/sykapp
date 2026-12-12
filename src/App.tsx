@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { UserRound } from 'lucide-react';
 import WelcomePopup from '@/components/WelcomePopup';
 import SykaLogo, { SykaMonogram } from '@/components/SykaLogo';
 import HistorySection from '@/components/HistorySection';
@@ -64,6 +65,16 @@ export default function App() {
             ))}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
+            <a
+              href="/compte"
+              aria-label="Mon compte client"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-burgundy-500 text-burgundy-500 transition-colors hover:bg-burgundy-500 hover:text-ivory-50 sm:h-auto sm:w-auto sm:gap-2 sm:px-3 sm:py-2"
+            >
+              <UserRound className="h-4 w-4" aria-hidden />
+              <span className="hidden whitespace-nowrap text-[10px] uppercase tracking-widest sm:inline sm:text-xs">
+                Mon compte
+              </span>
+            </a>
             <a
               href="/admin"
               className="whitespace-nowrap rounded-full border border-burgundy-500 px-3 py-2 text-[10px] uppercase tracking-widest text-burgundy-500 transition-colors hover:bg-burgundy-500 hover:text-ivory-50 sm:px-4 sm:text-xs"
